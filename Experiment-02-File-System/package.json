@@ -1,0 +1,11 @@
+{
+  "name": "experiment-02-file-system",
+  "version": "1.0.0",
+  "description": "Experiment 2: Node.js File System (fs) Module CRUD Operations",
+  "main": "fs-crud.js",
+  "scripts": {
+    "start": "node fs-crud.js",
+    "test": "node --test"
+  },
+  "license": "ISC"
+}

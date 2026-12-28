@@ -1,0 +1,13 @@
+{
+  "name": "experiment-01-node-events",
+  "version": "1.0.0",
+  "description": "Experiment 1: Node.js Events (Custom EventEmitter, DOM-like Events, Event Loop)",
+  "scripts": {
+    "greet": "node greet-exit.js",
+    "dom": "node dom-events.js",
+    "loop": "node event-loop.js",
+    "start": "node greet-exit.js && node dom-events.js && node event-loop.js",
+    "test": "node --test"
+  },
+  "license": "ISC"
+}

@@ -67,19 +67,24 @@ function logAnalytics(event) {
 }
 
 // Attach listeners (like DOM addEventListener)
-nameInput.addEventListener("change", handleInputChange);
-submitButton.addEventListener("click", handleButtonClick);
-submitButton.addEventListener("click", logAnalytics);
+if (require.main === module) {
+  nameInput.addEventListener("change", handleInputChange);
+  submitButton.addEventListener("click", handleButtonClick);
+  submitButton.addEventListener("click", logAnalytics);
 
-console.log("--- Simulating User Interactions ---");
+  console.log("--- Simulating User Interactions ---");
 
-// 1. User types into input field
-nameInput.dispatchEvent("change", { newValue: "Riya Sharma" });
+  // 1. User types into input field
+  nameInput.dispatchEvent("change", { newValue: "Riya Sharma" });
 
-// 2. User clicks the submit button
-submitButton.dispatchEvent("click");
+  // 2. User clicks the submit button
+  submitButton.dispatchEvent("click");
 
-// 3. Remove the analytics listener (like DOM removeEventListener)
-console.log("\n--- Removing analytics listener and clicking again ---");
-submitButton.removeEventListener("click", logAnalytics);
-submitButton.dispatchEvent("click");
+  // 3. Remove the analytics listener (like DOM removeEventListener)
+  console.log("\n--- Removing analytics listener and clicking again ---");
+  submitButton.removeEventListener("click", logAnalytics);
+  submitButton.dispatchEvent("click");
+}
+
+// Export MockElement so unit tests can verify listener behavior directly
+module.exports = { MockElement };

@@ -52,10 +52,51 @@ function formatTitle(fileName) {
 
 function createNotesApp(notesDir = NOTES_DIR) {
   const app = express();
+  app.use((req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "no-referrer");
+    next();
+  });
   app.use(express.static(PUBLIC_DIR));
 
   app.get("/health", (req, res) => {
     res.status(200).json({ success: true, status: "ok", service: "notes-portal" });
+  });
+
+  // GET /api/notes/:file — Safe JSON preview of a .txt note
+  app.get("/api/notes/:file", async (req, res, next) => {
+    try {
+      const requested = req.params.file;
+      const safePath = resolveSafeNotePath(requested, notesDir);
+      if (!safePath) {
+        return res.status(400).json({
+          success: false,
+          error: "Invalid filename. Only valid .txt note files inside the notes folder are allowed.",
+        });
+      }
+
+      let content;
+      try {
+        content = await fs.readFile(safePath, "utf8");
+      } catch (err) {
+        if (err.code === "ENOENT") {
+          return res.status(404).json({
+            success: false,
+            error: `Note file "${requested}" was not found.`,
+          });
+        }
+        throw err;
+      }
+
+      return res.status(200).json({
+        success: true,
+        file: requested,
+        title: formatTitle(requested),
+        content,
+      });
+    } catch (err) {
+      return next(err);
+    }
   });
 
   // GET /api/notes — List available .txt notes inside notesDir

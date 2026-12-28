@@ -55,8 +55,11 @@ app.get("/", (req, res) => {
     <button onclick="setQuery(queries.add)">Mutation: Add Student</button>
     <button onclick="setQuery(queries.update)">Mutation: Update Age</button>
     <button onclick="setQuery(queries.remove)">Mutation: Delete Student</button>
+    <button onclick="setQuery(queries.byCourse, '{\\n  &quot;course&quot;: &quot;B.Tech CSE&quot;\\n}')">Query with Variables</button>
   </div>
   <textarea id="queryInput"></textarea>
+  <label for="varsInput" style="display:block;margin-top:0.5rem;font-weight:bold;">Variables (JSON, optional)</label>
+  <textarea id="varsInput" style="height:80px;"></textarea>
   <div class="buttons">
     <button class="primary" onclick="runQuery()">Run Query</button>
   </div>
@@ -66,21 +69,27 @@ app.get("/", (req, res) => {
     const queries = {
       list: \`query {\\n  students {\\n    id\\n    name\\n    age\\n    course\\n  }\\n}\`,
       one: \`query {\\n  student(id: "1") {\\n    id\\n    name\\n    age\\n    course\\n  }\\n}\`,
+      byCourse: \`query ($course: String!) {\\n  studentsByCourse(course: $course) {\\n    id\\n    name\\n    age\\n  }\\n}\`,
       add: \`mutation {\\n  addStudent(input: { name: "Karan Joshi", age: 21, course: "B.Tech CSE" }) {\\n    id\\n    name\\n    age\\n    course\\n  }\\n}\`,
       update: \`mutation {\\n  updateStudentAge(id: "1", age: 23) {\\n    id\\n    name\\n    age\\n    course\\n  }\\n}\`,
       remove: \`mutation {\\n  deleteStudent(id: "4")\\n}\`
     };
     const queryInput = document.getElementById("queryInput");
+    const varsInput = document.getElementById("varsInput");
     const output = document.getElementById("output");
-    function setQuery(q) { queryInput.value = q; }
+    function setQuery(q, v = "") { queryInput.value = q; varsInput.value = v; }
     setQuery(queries.list);
     async function runQuery() {
       output.textContent = "Loading...";
       try {
+        const body = { query: queryInput.value };
+        if (varsInput.value.trim()) {
+          body.variables = JSON.parse(varsInput.value);
+        }
         const res = await fetch("/graphql", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query: queryInput.value })
+          body: JSON.stringify(body)
         });
         const data = await res.json();
         output.textContent = JSON.stringify(data, null, 2);

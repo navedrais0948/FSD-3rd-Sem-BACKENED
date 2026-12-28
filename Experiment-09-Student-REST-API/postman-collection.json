@@ -1,0 +1,38 @@
+{
+  "info": {
+    "name": "Experiment 9 - Student REST API",
+    "description": "Postman / Thunder Client collection for Experiment 9 (Express + MongoDB + Mongoose).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "studentId", "value": "REPLACE_WITH_OBJECT_ID" }
+  ],
+  "item": [
+    { "name": "GET - Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/" } },
+    {
+      "name": "POST - Add Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"age\": 20,\n  \"course\": \"B.Tech CSE\",\n  \"email\": \"aarav.sharma@example.edu\"\n}"
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    { "name": "GET - All Students", "request": { "method": "GET", "url": "{{baseUrl}}/students" } },
+    { "name": "GET - Student by ID", "request": { "method": "GET", "url": "{{baseUrl}}/students/{{studentId}}" } },
+    {
+      "name": "PUT - Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"age\": 21,\n  \"course\": \"B.Tech AI & ML\"\n}" },
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    { "name": "DELETE - Delete Student", "request": { "method": "DELETE", "url": "{{baseUrl}}/students/{{studentId}}" } }
+  ]
+}

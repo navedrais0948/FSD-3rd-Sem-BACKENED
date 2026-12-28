@@ -43,7 +43,12 @@ function readStudents(dataFile) {
   }
   const raw = fs.readFileSync(dataFile, "utf8").trim();
   if (!raw) return [];
-  return JSON.parse(raw);
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    throw new Error(`Corrupted student records JSON file (${path.basename(dataFile)}): ${err.message}`);
+  }
 }
 
 // Write student list back to JSON file atomically enough for local demos
@@ -250,10 +255,22 @@ function filterStudents(students, query) {
 // Factory function allows automated tests to pass an isolated JSON file path
 function createAppServer(dataFile = DEFAULT_DATA_FILE) {
   return http.createServer(async (req, res) => {
+    // Baseline browser security headers
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Referrer-Policy", "no-referrer");
+
     try {
       const parsedUrl = new URL(req.url, `http://${req.headers.host || `${HOST}:${PORT}`}`);
       const pathname = parsedUrl.pathname;
       const queryParams = querystring.parse(parsedUrl.search.replace(/^\?/, ""));
+
+      // Lightweight health check endpoint
+      if (pathname === "/health" && req.method === "GET") {
+        const body = JSON.stringify({ status: "ok", service: "student-records" });
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+        return res.end(body);
+      }
 
       // JSON API endpoint (handy for quick inspection & testing)
       if (pathname === "/api/students" && req.method === "GET") {

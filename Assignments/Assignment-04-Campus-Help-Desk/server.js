@@ -73,17 +73,34 @@ function validateRequestInput(body, { partial = false } = {}) {
 
 function createHelpDeskApp(dataFile = DEFAULT_DATA_FILE) {
   const app = express();
+  app.use((req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "no-referrer");
+    next();
+  });
   app.use(express.json());
   app.use(express.static(path.join(__dirname, "public")));
 
-  // GET /api/requests
+  // Health endpoint
+  app.get("/health", (req, res) => {
+    res.status(200).json({ success: true, status: "ok", service: "campus-help-desk" });
+  });
+
+  // GET /api/requests (supports ?status= and ?rollNumber= filters)
   app.get("/api/requests", async (req, res, next) => {
     try {
-      const requests = await readRequests(dataFile);
-      const statusFilter = req.query.status;
-      const filtered = statusFilter
-        ? requests.filter((r) => r.status.toLowerCase() === String(statusFilter).trim().toLowerCase())
-        : requests;
+      let filtered = await readRequests(dataFile);
+      const { status, rollNumber } = req.query;
+      if (status && String(status).trim()) {
+        filtered = filtered.filter(
+          (r) => r.status.toLowerCase() === String(status).trim().toLowerCase()
+        );
+      }
+      if (rollNumber && String(rollNumber).trim()) {
+        filtered = filtered.filter(
+          (r) => r.rollNumber.toLowerCase() === String(rollNumber).trim().toLowerCase()
+        );
+      }
       return res.status(200).json({ success: true, count: filtered.length, data: filtered });
     } catch (err) {
       return next(err);

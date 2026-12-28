@@ -62,6 +62,18 @@ body {
   font-size: 0.95rem;
 }
 
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #334155;
+}
+
 .form-grid .full {
   grid-column: 1 / -1;
 }

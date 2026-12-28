@@ -111,54 +111,79 @@ export default function App() {
       </header>
       <main className="container">
         {feedback.text && (
-          <div className={`banner ${feedback.type}`}>{feedback.text}</div>
+          <div
+            className={`banner ${feedback.type}`}
+            role={feedback.type === "error" ? "alert" : "status"}
+            aria-live="polite"
+          >
+            {feedback.text}
+          </div>
         )}
 
         <section className="card">
           <h2>{editingId ? `Edit Product #${editingId}` : "Add New Product"}</h2>
           <form className="form-grid" onSubmit={handleSubmit}>
-            <input
-              name="name"
-              placeholder="Product name *"
-              value={form.name}
-              onChange={handleChange}
-              required
-            />
-            <input
-              name="category"
-              placeholder="Category *"
-              value={form.category}
-              onChange={handleChange}
-              required
-            />
-            <input
-              name="price"
-              type="number"
-              min="1"
-              step="0.01"
-              placeholder="Price (INR) *"
-              value={form.price}
-              onChange={handleChange}
-              required
-            />
-            <input
-              name="stock"
-              type="number"
-              min="0"
-              step="1"
-              placeholder="Stock *"
-              value={form.stock}
-              onChange={handleChange}
-              required
-            />
-            <textarea
-              className="full"
-              name="description"
-              rows="2"
-              placeholder="Short description"
-              value={form.description}
-              onChange={handleChange}
-            />
+            <div className="field">
+              <label htmlFor="prod-name">Product Name *</label>
+              <input
+                id="prod-name"
+                name="name"
+                placeholder="Wireless Mouse"
+                value={form.name}
+                onChange={handleChange}
+                required
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="prod-category">Category *</label>
+              <input
+                id="prod-category"
+                name="category"
+                placeholder="Electronics"
+                value={form.category}
+                onChange={handleChange}
+                required
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="prod-price">Price (INR) *</label>
+              <input
+                id="prod-price"
+                name="price"
+                type="number"
+                min="1"
+                step="0.01"
+                placeholder="999"
+                value={form.price}
+                onChange={handleChange}
+                required
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="prod-stock">Stock *</label>
+              <input
+                id="prod-stock"
+                name="stock"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="10"
+                value={form.stock}
+                onChange={handleChange}
+                required
+              />
+            </div>
+            <div className="field full">
+              <label htmlFor="prod-desc">Description</label>
+              <textarea
+                id="prod-desc"
+                name="description"
+                rows="2"
+                placeholder="Short description"
+                value={form.description}
+                onChange={handleChange}
+              />
+            </div>
             <div className="actions full">
               <button type="submit" className="btn-primary">
                 {editingId ? "Update Product" : "Add Product"}

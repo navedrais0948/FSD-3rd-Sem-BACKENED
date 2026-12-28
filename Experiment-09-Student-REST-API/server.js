@@ -10,7 +10,9 @@
  */
 
 const path = require("path");
+const fs = require("fs");
 const express = require("express");
+const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const studentRoutes = require("./routes/studentRoutes");
@@ -25,18 +27,42 @@ const PORT = process.env.PORT || 5000;
 // Parse incoming JSON request bodies
 app.use(express.json());
 
-// Welcome / health endpoint
+// Welcome / endpoint overview
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
     message: "Student REST API is running.",
     endpoints: {
+      health: "GET /health",
+      openapi: "GET /openapi.yaml",
       create: "POST /students",
       list: "GET /students",
       getOne: "GET /students/:id",
       update: "PUT /students/:id",
       remove: "DELETE /students/:id",
     },
+  });
+});
+
+// Health endpoint reporting MongoDB connection state
+app.get("/health", (req, res) => {
+  const states = ["disconnected", "connected", "connecting", "disconnecting"];
+  const readyState = mongoose.connection.readyState;
+  res.status(200).json({
+    success: true,
+    status: readyState === 1 ? "ok" : "degraded",
+    database: states[readyState] || "unknown",
+  });
+});
+
+// Serve OpenAPI 3.0 specification YAML
+app.get("/openapi.yaml", (req, res) => {
+  const specPath = path.join(__dirname, "openapi.yaml");
+  fs.readFile(specPath, "utf8", (err, content) => {
+    if (err) {
+      return res.status(500).json({ success: false, error: "Unable to load OpenAPI spec." });
+    }
+    return res.status(200).type("application/yaml").send(content);
   });
 });
 

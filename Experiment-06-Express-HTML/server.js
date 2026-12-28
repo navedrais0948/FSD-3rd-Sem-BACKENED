@@ -48,6 +48,11 @@ app.get("/contact", (req, res) => {
   serveHtmlPage(res, "contact.html");
 });
 
+// Route: Health Check JSON
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "ok", service: "experiment-06-express-html" });
+});
+
 // Escape HTML characters to prevent reflected XSS in 404 message
 function escapeHtml(value) {
   return String(value)
@@ -58,22 +63,16 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-// 404 fallback for any undefined route
+// 404 fallback using public/404.html template loaded via fs
 app.use((req, res) => {
-  res
-    .status(404)
-    .type("html")
-    .send(
-      `<!DOCTYPE html>
-      <html lang="en">
-      <head><meta charset="UTF-8"><title>404 Not Found</title></head>
-      <body style="font-family: Arial, sans-serif; text-align: center; padding: 3rem;">
-        <h1>404 - Page Not Found</h1>
-        <p>The page <code>${escapeHtml(req.path)}</code> does not exist.</p>
-        <a href="/">Go back to Home</a>
-      </body>
-      </html>`
-    );
+  const templatePath = path.join(PUBLIC_DIR, "404.html");
+  fs.readFile(templatePath, "utf8", (err, template) => {
+    if (err) {
+      return res.status(404).type("text").send("404 - Page Not Found");
+    }
+    const html = template.replace("{{REQUEST_PATH}}", escapeHtml(req.path));
+    return res.status(404).type("html").send(html);
+  });
 });
 
 if (require.main === module) {

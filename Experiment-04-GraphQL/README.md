@@ -104,3 +104,8 @@ Query studentsByCourse(CSE)      -> 200 | count: 3
 
 ## Result
 The GraphQL API ran successfully on Express using `graphql-http`, and all `Query` and `Mutation` operations behaved as expected against the in-memory sample dataset (which resets on server restart).
+
+## Testing & Postman
+- Run automated tests: `npm test` (covers queries, mutations, GraphQL variables, and validation errors).
+- Import [postman-collection.json](./postman-collection.json) into Postman or Thunder Client for pre-built requests (including parameterized variables and negative error cases).
+- The offline browser tester at `http://localhost:4000/` also supports an optional **Variables (JSON)** input field.

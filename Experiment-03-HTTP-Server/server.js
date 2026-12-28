@@ -32,6 +32,19 @@ const server = http.createServer((req, res) => {
 
     // Send response body and end the response
     res.end(responseBody);
+  } else if (req.url === "/health" && req.method === "GET") {
+    const healthBody = JSON.stringify({
+      status: "ok",
+      uptimeSeconds: Math.round(process.uptime()),
+      timestamp: new Date().toISOString(),
+    });
+
+    res.writeHead(200, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Content-Length": Buffer.byteLength(healthBody),
+    });
+
+    res.end(healthBody);
   } else {
     const notFoundBody = "404 Not Found\n";
 
@@ -44,8 +57,13 @@ const server = http.createServer((req, res) => {
   }
 });
 
-// Start listening for connections locally
-server.listen(PORT, HOST, () => {
-  console.log(`HTTP Server running at http://${HOST}:${PORT}/`);
-  console.log("Press Ctrl+C to stop the server.");
-});
+// Start listening for connections locally only when executed directly
+if (require.main === module) {
+  server.listen(PORT, HOST, () => {
+    console.log(`HTTP Server running at http://${HOST}:${PORT}/`);
+    console.log("Health endpoint available at /health");
+    console.log("Press Ctrl+C to stop the server.");
+  });
+}
+
+module.exports = server;

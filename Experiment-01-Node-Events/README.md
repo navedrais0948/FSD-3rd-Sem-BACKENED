@@ -10,7 +10,31 @@ To understand and implement event-driven programming in Node.js using the built-
 Node.js is built on an **event-driven, non-blocking I/O architecture**:
 - **`EventEmitter`**: Provided by the built-in `events` module. Listeners are registered with `.on()` (runs on every emit) or `.once()` (runs only once) and triggered with `.emit()`. Listeners can be removed using `.off()`.
 - **DOM-like Events**: Unlike browsers, Node.js has no DOM. However, objects extending `EventEmitter` can mirror browser methods (`addEventListener`, `removeEventListener`, `dispatchEvent`) with structured event objects.
-- **Event Loop Phases**: Synchronous code runs first on the call stack. Next, microtask queues execute (`process.nextTick` before `Promise.then`), followed by event loop phases such as **Timers** (`setTimeout`), **Poll** (I/O callbacks like `fs.readFile`), and **Check** (`setImmediate`). Inside an I/O callback, `setImmediate` always runs before `setTimeout(0)`.
+- **`Event Loop Phases`**: Synchronous code runs first on the call stack. Next, microtask queues execute (`process.nextTick` before `Promise.then`), followed by event loop phases such as **Timers** (`setTimeout`), **Poll** (I/O callbacks like `fs.readFile`), and **Check** (`setImmediate`). Inside an I/O callback, `setImmediate` always runs before `setTimeout(0)`.
+
+```text
+   ┌───────────────────────────┐
+┌─>│           timers          │  <- setTimeout / setInterval
+│  └─────────────┬─────────────┘
+│  ┌─────────────┴─────────────┐
+│  │     pending callbacks     │
+│  └─────────────┬─────────────┘
+│  ┌─────────────┴─────────────┐
+│  │       idle, prepare       │
+│  └─────────────┬─────────────┘
+│  ┌─────────────┴─────────────┐
+│  │           poll            │  <- fs.readFile / I/O callbacks
+│  └─────────────┬─────────────┘
+│  ┌─────────────┴─────────────┐
+│  │           check           │  <- setImmediate
+│  └─────────────┬─────────────┘
+│  ┌─────────────┴─────────────┐
+└──┤      close callbacks      │
+   └───────────────────────────┘
+   (process.nextTick -> Promise.then drain between every phase)
+```
+
+> **Troubleshooting:** On top-level code (outside I/O), `setTimeout(fn, 0)` vs `setImmediate(fn)` order can vary slightly depending on OS timer resolution. Always place them inside an I/O callback (like `fs.readFile`) when testing guaranteed ordering.
 
 ## Procedure
 1. Open a terminal inside `Experiment-01-Node-Events/`.

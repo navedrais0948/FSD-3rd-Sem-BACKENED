@@ -33,10 +33,36 @@ async function createStudent(req, res, next) {
   }
 }
 
-// GET /students — Retrieve all students
+// GET /students — Retrieve all students (supports ?course=, ?minAge=, ?maxAge=)
 async function getAllStudents(req, res, next) {
   try {
-    const students = await Student.find().sort({ createdAt: -1 });
+    const filter = {};
+    const { course, minAge, maxAge } = req.query;
+
+    if (course && String(course).trim()) {
+      const escaped = String(course).trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      filter.course = new RegExp(`^${escaped}$`, "i");
+    }
+
+    if (minAge !== undefined || maxAge !== undefined) {
+      filter.age = {};
+      if (minAge !== undefined) {
+        const min = Number(minAge);
+        if (!Number.isFinite(min)) {
+          return res.status(400).json({ success: false, error: "Query param 'minAge' must be a number." });
+        }
+        filter.age.$gte = min;
+      }
+      if (maxAge !== undefined) {
+        const max = Number(maxAge);
+        if (!Number.isFinite(max)) {
+          return res.status(400).json({ success: false, error: "Query param 'maxAge' must be a number." });
+        }
+        filter.age.$lte = max;
+      }
+    }
+
+    const students = await Student.find(filter).sort({ createdAt: -1 });
     return res.status(200).json({
       success: true,
       count: students.length,

@@ -64,6 +64,30 @@
         },
         "url": "http://localhost:4000/graphql"
       }
+    },
+    {
+      "name": "Query - Filter by Course (Variables)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query ($course: String!) { studentsByCourse(course: $course) { id name age } }\",\n  \"variables\": { \"course\": \"B.Tech CSE\" }\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "Mutation - Invalid Age (Error Case)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { addStudent(input: { name: \\\"Test\\\", age: 150, course: \\\"B.Tech CSE\\\" }) { id } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
     }
   ]
 }

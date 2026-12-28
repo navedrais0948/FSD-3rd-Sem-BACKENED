@@ -10,7 +10,13 @@ h2 { margin-top: 0; color: #1e40af; }
 .note-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; background: #f8fafc; }
 .note-card h3 { margin: 0; font-size: 1.05rem; }
 .meta { color: #475569; font-size: 0.85rem; margin: 0; }
-.btn-download { margin-top: auto; display: inline-block; text-align: center; background: #1d4ed8; color: #fff; text-decoration: none; font-weight: bold; padding: 0.55rem 0.9rem; border-radius: 5px; }
+.btn-download { display: inline-block; text-align: center; background: #1d4ed8; color: #fff; text-decoration: none; font-weight: bold; padding: 0.5rem 0.85rem; border-radius: 5px; font-size: 0.9rem; }
 .btn-download:hover { background: #1e40af; }
+.btn-preview, .btn-close { background: #e2e8f0; color: #0f172a; border: none; font-weight: bold; padding: 0.5rem 0.85rem; border-radius: 5px; cursor: pointer; font-size: 0.9rem; }
+.btn-preview:hover, .btn-close:hover { background: #cbd5e1; }
+.note-actions { margin-top: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.preview-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.preview-body { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; margin-bottom: 0; font-size: 0.92rem; }
+.card + .card { margin-top: 1.25rem; }
 .banner { padding: 0.75rem 1rem; border-radius: 6px; font-weight: bold; margin-bottom: 1rem; }
 .banner.error { background: #fee2e2; color: #991b1b; }

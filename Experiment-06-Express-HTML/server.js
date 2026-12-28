@@ -16,6 +16,12 @@ const app = express();
 const PORT = process.env.PORT || 3002;
 const PUBLIC_DIR = path.join(__dirname, "public");
 
+// Baseline security header
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  next();
+});
+
 // Helper function that reads an HTML file with fs.readFile and sends it
 function serveHtmlPage(res, fileName, statusCode = 200) {
   const filePath = path.join(PUBLIC_DIR, fileName);

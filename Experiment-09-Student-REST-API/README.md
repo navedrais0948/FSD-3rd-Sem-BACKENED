@@ -96,3 +96,11 @@ GET    /does-not-exist         -> 404
 
 ## Result
 The Express.js + Mongoose REST API connected to live local MongoDB `8.0.23` (`studentDB.students`), and all required CRUD endpoints (`POST`, `GET`, `PUT`, `DELETE`), validation checks, duplicate-email handling (`409`), and error responses (`400`/`404`) passed.
+
+## Extended Endpoints, OpenAPI & Testing
+- `GET /health` — reports API status and live MongoDB connection state (`connected` / `disconnected`).
+- `GET /openapi.yaml` — serves the OpenAPI 3.0 specification ([openapi.yaml](./openapi.yaml)) directly for import into Swagger Editor or Postman.
+- Query filtering on `GET /students`: `?course=B.Tech%20CSE&minAge=20&maxAge=25`.
+- Input validation middleware: [middleware/validateStudent.js](./middleware/validateStudent.js).
+- Import [postman-collection.json](./postman-collection.json) into Postman or Thunder Client.
+- Run automated tests (schema + live CRUD + filtering + `/health` + `/openapi.yaml`): `npm test`.

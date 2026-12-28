@@ -61,3 +61,10 @@ GET    /students/999           -> 404 | Not Found
 
 ## Result
 All four HTTP methods (`GET`, `POST`, `PUT`, `DELETE`) and error cases (`400`, `404`, `405`) worked properly using Node.js's built-in `http` module.
+
+## Additional Features & Docs
+- **Course filtering:** `GET /students?course=B.Tech%20CSE` (case-insensitive).
+- **Validation:** Rejects empty strings, invalid JSON, and ages outside `1–120` with `400 Bad Request`.
+- **OpenAPI 3.0 Spec:** [openapi.yaml](./openapi.yaml)
+- **Postman Collection:** [postman-collection.json](./postman-collection.json)
+- **Automated Tests:** `npm test`

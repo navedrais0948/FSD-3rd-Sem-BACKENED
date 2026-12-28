@@ -33,3 +33,42 @@ jobs:
 
       - name: Run Experiments 1-6 tests
         run: npm run test:core
+
+  mongodb-tests:
+    name: MongoDB Experiments 8 & 9 (Mongo 8.0)
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      MONGO_URI: mongodb://127.0.0.1:27017/studentDB
+      DB_NAME: studentDB
+      PORT: 5000
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies for Experiments 8 & 9
+        run: |
+          npm --prefix Experiment-08-MongoDB-CRUD ci
+          npm --prefix Experiment-09-Student-REST-API ci
+
+      - name: Run Experiment 8 CRUD tests
+        run: npm --prefix Experiment-08-MongoDB-CRUD test
+
+      - name: Run Experiment 9 REST API tests
+        run: npm --prefix Experiment-09-Student-REST-API test

@@ -1,0 +1,9 @@
+node_modules/
+**/node_modules/
+package-lock.json
+**/package-lock.json
+.env
+**/.env
+coverage/
+dist/
+Experiment-02-File-System/sandbox/

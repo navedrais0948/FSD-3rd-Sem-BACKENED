@@ -79,3 +79,14 @@ Pre-existing change preserved untouched: `deleted: gitcommand.txt`. No commits o
 
 ## Result
 The repository is cleanly structured, documented, and verified ready for **manual** review, commit, and push to GitHub.
+
+## Automated CI & Root Test Runner
+- **GitHub Actions workflow:** [../.github/workflows/ci.yml](../.github/workflows/ci.yml) runs syntax/JSON checks, Experiments 1–6 across Node 20 & 22, and Experiments 8–9 against a live `mongo:8.0` service container.
+- **Root commands:**
+  ```bash
+  npm run check       # Syntax-check all .js and .json files
+  npm run test:core   # Run Experiments 1-6 (no MongoDB required)
+  npm test            # Run all tested experiments (1-6, 8, 9)
+  ```
+- **Code quality configs:** `.editorconfig`, `.prettierrc`, `.prettierignore`, `eslint.config.js`.
+- **Viva Readiness:** Import `postman-collection.json` in Exp 4, 5, and 9; inspect `openapi.yaml` in Exp 5 and 9; verify local DB connectivity with `node Experiment-07-MongoDB-Setup/verify-connection.js`.

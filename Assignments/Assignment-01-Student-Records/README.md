@@ -60,6 +60,15 @@ npm test
 ## 9. Result
 The Student Records Management System was implemented using Node.js core modules with persistent JSON storage, query string searching, validation, XSS protection, and automated tests.
 
+## Quick Verification (`curl.exe` on Windows PowerShell)
+```powershell
+curl.exe http://127.0.0.1:5101/health
+curl.exe http://127.0.0.1:5101/api/students
+curl.exe "http://127.0.0.1:5101/api/students?q=CSE2024001"
+```
+
+Security headers set on every response: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`.
+
 ## 10. Screenshots
 *Automated headless browser screenshots could not be captured in this terminal-only session. To capture screenshots for your lab file:*
 1. Run `npm start` and open `http://127.0.0.1:5101/`.

@@ -1,0 +1,144 @@
+openapi: 3.0.3
+info:
+  title: Experiment 9 — Student REST API
+  version: 1.0.0
+  description: Express.js + MongoDB (Mongoose) CRUD API for managing student records in studentDB.students.
+servers:
+  - url: http://localhost:5000
+    description: Local Express API server
+paths:
+  /:
+    get:
+      summary: API overview and endpoint summary
+      responses:
+        "200":
+          description: API is running
+  /health:
+    get:
+      summary: Health check including MongoDB connection state
+      responses:
+        "200":
+          description: Service and database health info
+  /openapi.yaml:
+    get:
+      summary: Serve this OpenAPI 3.0 specification
+      responses:
+        "200":
+          description: OpenAPI YAML document
+  /students:
+    get:
+      summary: Retrieve all students (with optional filters)
+      parameters:
+        - name: course
+          in: query
+          schema:
+            type: string
+          description: Case-insensitive course filter
+        - name: minAge
+          in: query
+          schema:
+            type: integer
+          description: Minimum age (inclusive)
+        - name: maxAge
+          in: query
+          schema:
+            type: integer
+          description: Maximum age (inclusive)
+      responses:
+        "200":
+          description: List of matching student records
+    post:
+      summary: Create a new student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StudentInput"
+      responses:
+        "201":
+          description: Student created
+        "400":
+          description: Validation error or invalid JSON
+        "409":
+          description: Duplicate email address
+  /students/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: MongoDB ObjectId (24 hex characters)
+    get:
+      summary: Get a single student by ID
+      responses:
+        "200":
+          description: Student record found
+        "400":
+          description: Invalid ObjectId format
+        "404":
+          description: Student not found
+    put:
+      summary: Update a student by ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StudentUpdateInput"
+      responses:
+        "200":
+          description: Student updated
+        "400":
+          description: Invalid ObjectId or validation error
+        "404":
+          description: Student not found
+        "409":
+          description: Duplicate email address
+    delete:
+      summary: Delete a student by ID
+      responses:
+        "200":
+          description: Student deleted
+        "400":
+          description: Invalid ObjectId format
+        "404":
+          description: Student not found
+components:
+  schemas:
+    StudentInput:
+      type: object
+      required: [name, age, course]
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+          example: Aarav Sharma
+        age:
+          type: integer
+          minimum: 1
+          maximum: 120
+          example: 20
+        course:
+          type: string
+          example: B.Tech CSE
+        email:
+          type: string
+          format: email
+          example: aarav.sharma@example.edu
+    StudentUpdateInput:
+      type: object
+      properties:
+        name:
+          type: string
+        age:
+          type: integer
+          minimum: 1
+          maximum: 120
+        course:
+          type: string
+        email:
+          type: string
+          format: email

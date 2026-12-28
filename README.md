@@ -205,9 +205,26 @@ See [Experiment-10-GitHub-Submission/README.md](Experiment-10-GitHub-Submission/
 
 ## Technologies & Dependencies
 
-- **Runtime:** Node.js (`events`, `fs`, `http`, `path`)
+- **Runtime:** Node.js (`events`, `fs`, `http`, `path`, `net`, `node:test`)
 - **Web Framework:** Express.js (`^4.21.2`)
 - **GraphQL:** `graphql` (`^16.9.0`), `graphql-http` (`^1.22.4`)
-- **Database & ODM:** MongoDB, `mongodb` driver (`^6.12.0`), `mongoose` (`^8.9.5`)
+- **Database & ODM:** MongoDB `8.0`, `mongodb` driver (`^6.12.0`), `mongoose` (`^8.9.5`)
 - **Configuration:** `dotenv` (`^16.4.7`)
-- **Testing Tools:** `curl`, Postman, Thunder Client, built-in HTML GraphQL tester
+- **API Specs & Testing:** OpenAPI 3.0 YAML (Exp 5 & 9), Postman collections (Exp 4, 5, 9), built-in `node:test` suites
+- **CI & Quality:** GitHub Actions (`.github/workflows/ci.yml`), ESLint flat config, Prettier, `.editorconfig`
+
+---
+
+## Root Verification Commands & Documentation
+
+```bash
+npm run check       # Validate syntax of all .js and .json files
+npm run test:core   # Run Experiments 1-6 tests (no MongoDB required)
+npm test            # Run all tested experiments (1-6, 8, and 9)
+```
+
+- **CI Workflow:** [.github/workflows/ci.yml](.github/workflows/ci.yml)
+- **Troubleshooting Guide:** [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
+- **Contributing Guidelines:** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **License:** [LICENSE](LICENSE) (MIT)
+- **OpenAPI Specs:** [Experiment-05-HTTP-Routes/openapi.yaml](Experiment-05-HTTP-Routes/openapi.yaml) · [Experiment-09-Student-REST-API/openapi.yaml](Experiment-09-Student-REST-API/openapi.yaml)

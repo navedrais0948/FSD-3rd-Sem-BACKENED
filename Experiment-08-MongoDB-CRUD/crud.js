@@ -22,7 +22,7 @@ dotenv.config({ path: path.join(__dirname, "..", ".env") });
 
 const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017";
 const DB_NAME = process.env.DB_NAME || "studentDB";
-const COLLECTION_NAME = "students";
+const COLLECTION_NAME = process.env.COLLECTION_NAME || "students";
 
 // Five sample student documents to insert
 const sampleStudents = [

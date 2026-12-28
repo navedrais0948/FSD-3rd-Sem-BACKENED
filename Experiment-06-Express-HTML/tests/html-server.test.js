@@ -29,8 +29,14 @@ test("Express HTML server serves /, /about, /contact and escapes 404 paths", asy
       assert.ok(res.body.includes(text));
     }
 
+    const health = await get(port, "/health");
+    assert.equal(health.status, 200);
+    assert.equal(JSON.parse(health.body).status, "ok");
+
     const notFound = await get(port, "/missing");
     assert.equal(notFound.status, 404);
+    assert.match(notFound.body, /404 - Page Not Found/);
+    assert.match(notFound.body, /\/missing/);
 
     const xss = await get(port, "/<script>alert(1)</script>");
     assert.equal(xss.status, 404);

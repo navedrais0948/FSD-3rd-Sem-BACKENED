@@ -39,13 +39,21 @@ const schema = buildSchema(`
 `);
 
 // 2. Sample in-memory dataset (resets when the server restarts)
-let nextId = 5;
-const studentsData = [
+const initialStudents = [
   { id: "1", name: "Aarav Sharma", age: 20, course: "B.Tech CSE" },
   { id: "2", name: "Priya Verma", age: 21, course: "B.Tech IT" },
   { id: "3", name: "Rohan Mehta", age: 22, course: "B.Tech CSE" },
   { id: "4", name: "Sneha Nair", age: 19, course: "BCA" },
 ];
+
+let nextId = 5;
+let studentsData = initialStudents.map((s) => ({ ...s }));
+
+// Reset helper so automated tests can run with isolated predictable state
+function resetStudentsData() {
+  nextId = 5;
+  studentsData = initialStudents.map((s) => ({ ...s }));
+}
 
 // 3. Resolver functions matching each Query and Mutation field
 const rootValue = {
@@ -113,4 +121,4 @@ const rootValue = {
   },
 };
 
-module.exports = { schema, rootValue };
+module.exports = { schema, rootValue, resetStudentsData };

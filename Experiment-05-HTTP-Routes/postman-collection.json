@@ -29,6 +29,16 @@
         "url": "http://127.0.0.1:3001/students/1"
       }
     },
-    { "name": "DELETE - Delete Student", "request": { "method": "DELETE", "url": "http://127.0.0.1:3001/students/2" } }
+    { "name": "DELETE - Delete Student", "request": { "method": "DELETE", "url": "http://127.0.0.1:3001/students/2" } },
+    { "name": "GET - Filter by Course", "request": { "method": "GET", "url": "http://127.0.0.1:3001/students?course=B.Tech%20CSE" } },
+    {
+      "name": "POST - Invalid Age (400 Error)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Invalid\",\n  \"age\": 200,\n  \"course\": \"B.Tech CSE\"\n}" },
+        "url": "http://127.0.0.1:3001/students"
+      }
+    }
   ]
 }

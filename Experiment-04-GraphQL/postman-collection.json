@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "Experiment 4 - GraphQL API",
+    "description": "Postman / Thunder Client collection for Experiment 4 (Node.js + Express + graphql-http).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Query - All Students",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { students { id name age course } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "Query - Student by ID",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query { student(id: \\\"1\\\") { id name age course } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "Mutation - Add Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { addStudent(input: { name: \\\"Karan Joshi\\\", age: 21, course: \\\"B.Tech CSE\\\" }) { id name age course } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "Mutation - Update Student Age",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { updateStudentAge(id: \\\"1\\\", age: 23) { id name age course } }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    },
+    {
+      "name": "Mutation - Delete Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { deleteStudent(id: \\\"4\\\") }\"\n}"
+        },
+        "url": "http://localhost:4000/graphql"
+      }
+    }
+  ]
+}

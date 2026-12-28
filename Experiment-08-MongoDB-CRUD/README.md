@@ -64,3 +64,14 @@ Updated record:
 
 ## Result
 All four MongoDB CRUD operations (`insertMany`, `find` with `$gt`, `updateOne` with `$set`, and `deleteOne`) ran and passed against live local MongoDB `8.0.23` (`mongodb://127.0.0.1:27017/studentDB`).
+
+## MongoDB Operator Cheatsheet
+| Operator | Purpose | Example |
+| :--- | :--- | :--- |
+| `$gt` / `$gte` | Greater than / greater or equal | `{ age: { $gt: 20 } }` |
+| `$lt` / `$lte` | Less than / less or equal | `{ age: { $lt: 22 } }` |
+| `$in` | Matches any value in array | `{ name: { $in: ["Aarav", "Priya"] } }` |
+| `$set` | Updates specific fields only | `{ $set: { age: 21 } }` |
+| `$unset` | Removes a field from document | `{ $unset: { tempFlag: "" } }` |
+
+> **Reliable Testing:** Automated tests run with `COLLECTION_NAME=students_test_<timestamp>` so your real `studentDB.students` records are never disturbed and the temporary test collection is dropped automatically.

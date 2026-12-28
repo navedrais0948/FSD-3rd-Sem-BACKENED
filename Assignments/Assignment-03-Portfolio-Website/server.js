@@ -10,6 +10,13 @@ const app = express();
 const PORT = Number(process.env.PORT || 5103);
 const PUBLIC_DIR = path.join(__dirname, "public");
 
+// Baseline security headers
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  next();
+});
+
 // Serve static HTML, CSS, and assets cleanly
 app.use(express.static(PUBLIC_DIR));
 

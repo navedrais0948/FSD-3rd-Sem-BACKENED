@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: Assignment 2 — Product REST API
+  version: 1.0.0
+  description: Express.js REST API backing the React (Vite) Product Catalog frontend.
+servers:
+  - url: http://localhost:5102
+paths:
+  /health:
+    get:
+      summary: Service health check
+      responses:
+        "200":
+          description: API is running
+  /api/products:
+    get:
+      summary: List products with optional filtering and sorting
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: sortBy
+          in: query
+          schema:
+            type: string
+            enum: [price, price_desc, name]
+      responses:
+        "200":
+          description: Product list
+    post:
+      summary: Create a new product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, category, price, stock]
+              properties:
+                name: { type: string, example: USB-C Hub }
+                category: { type: string, example: Accessories }
+                price: { type: number, example: 1499 }
+                stock: { type: integer, example: 15 }
+                description: { type: string, example: 7-in-1 aluminum adapter }
+      responses:
+        "201": { description: Product created }
+        "400": { description: Validation error }
+  /api/products/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer }
+    get:
+      summary: Get product by ID
+      responses:
+        "200": { description: Product found }
+        "400": { description: Invalid ID }
+        "404": { description: Product not found }
+    put:
+      summary: Update product by ID
+      responses:
+        "200": { description: Product updated }
+        "400": { description: Invalid input }
+        "404": { description: Product not found }
+    delete:
+      summary: Delete product by ID
+      responses:
+        "200": { description: Product deleted }
+        "404": { description: Product not found }

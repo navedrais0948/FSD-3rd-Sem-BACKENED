@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "Assignment 2 - Product REST API",
+    "description": "Postman / Thunder Client collection for Product Catalog API (port 5102).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:5102" }],
+  "item": [
+    { "name": "GET - Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "GET - All Products", "request": { "method": "GET", "url": "{{baseUrl}}/api/products" } },
+    { "name": "GET - Filter & Sort Products", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?sortBy=price" } },
+    { "name": "GET - Product by ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/1" } },
+    {
+      "name": "POST - Create Product",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"USB-C Hub\",\n  \"category\": \"Accessories\",\n  \"price\": 1499,\n  \"stock\": 15,\n  \"description\": \"7-in-1 aluminum adapter\"\n}"
+        },
+        "url": "{{baseUrl}}/api/products"
+      }
+    },
+    {
+      "name": "PUT - Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"price\": 1299,\n  \"stock\": 20\n}" },
+        "url": "{{baseUrl}}/api/products/1"
+      }
+    },
+    { "name": "DELETE - Delete Product", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/products/2" } }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "experiment-05-http-routes",
+  "version": "1.0.0",
+  "description": "Experiment 5: Node.js HTTP Methods (GET, POST, PUT, DELETE) and Routes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "license": "ISC"
+}

@@ -1,0 +1,34 @@
+{
+  "info": {
+    "name": "Experiment 5 - HTTP Methods and Routes",
+    "description": "Postman / Thunder Client collection for Experiment 5 (pure Node.js http module).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "GET - API Overview", "request": { "method": "GET", "url": "http://127.0.0.1:3001/" } },
+    { "name": "GET - All Students", "request": { "method": "GET", "url": "http://127.0.0.1:3001/students" } },
+    { "name": "GET - Student by ID", "request": { "method": "GET", "url": "http://127.0.0.1:3001/students/1" } },
+    {
+      "name": "POST - Create Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Meera Nair\",\n  \"age\": 20,\n  \"course\": \"B.Tech CSE\"\n}"
+        },
+        "url": "http://127.0.0.1:3001/students"
+      }
+    },
+    {
+      "name": "PUT - Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"age\": 23\n}" },
+        "url": "http://127.0.0.1:3001/students/1"
+      }
+    },
+    { "name": "DELETE - Delete Student", "request": { "method": "DELETE", "url": "http://127.0.0.1:3001/students/2" } }
+  ]
+}

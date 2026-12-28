@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "Assignment 4 - Campus Help Desk API",
+    "description": "Postman / Thunder Client collection for Campus Help Desk (port 5104).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:5104" }],
+  "item": [
+    { "name": "GET - Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "GET - All Requests", "request": { "method": "GET", "url": "{{baseUrl}}/api/requests" } },
+    { "name": "GET - Filter by Status", "request": { "method": "GET", "url": "{{baseUrl}}/api/requests?status=Open" } },
+    { "name": "GET - Filter by Roll Number", "request": { "method": "GET", "url": "{{baseUrl}}/api/requests?rollNumber=CSE2024001" } },
+    {
+      "name": "POST - Submit Request",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Riya Sharma\",\n  \"rollNumber\": \"CSE2024010\",\n  \"category\": \"Library\",\n  \"description\": \"Requesting access to IEEE journals.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/requests"
+      }
+    },
+    {
+      "name": "PUT - Update Status",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"Resolved\"\n}" },
+        "url": "{{baseUrl}}/api/requests/1"
+      }
+    },
+    { "name": "DELETE - Delete Request", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/requests/2" } }
+  ]
+}

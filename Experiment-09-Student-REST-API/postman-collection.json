@@ -10,6 +10,8 @@
   ],
   "item": [
     { "name": "GET - Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/" } },
+    { "name": "GET - DB Health Status", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "GET - OpenAPI 3.0 Spec", "request": { "method": "GET", "url": "{{baseUrl}}/openapi.yaml" } },
     {
       "name": "POST - Add Student",
       "request": {
@@ -23,6 +25,7 @@
       }
     },
     { "name": "GET - All Students", "request": { "method": "GET", "url": "{{baseUrl}}/students" } },
+    { "name": "GET - Filter Students (Course & Age)", "request": { "method": "GET", "url": "{{baseUrl}}/students?course=B.Tech%20CSE&minAge=20&maxAge=25" } },
     { "name": "GET - Student by ID", "request": { "method": "GET", "url": "{{baseUrl}}/students/{{studentId}}" } },
     {
       "name": "PUT - Update Student",

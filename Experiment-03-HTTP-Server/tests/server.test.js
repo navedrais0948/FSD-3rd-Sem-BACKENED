@@ -1,8 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const http = require("node:http");
-const { spawn } = require("node:child_process");
-const path = require("node:path");
+const server = require("../server");
 
 function get(url) {
   return new Promise((resolve, reject) => {
@@ -14,20 +13,25 @@ function get(url) {
   });
 }
 
-test("HTTP server responds with Hello World and 404 for unknown routes", async () => {
-  const proc = spawn("node", [path.join(__dirname, "..", "server.js")], {
-    env: { ...process.env, PORT: "3913" },
-  });
-  await new Promise((r) => setTimeout(r, 400));
+test("HTTP server serves /, /health, headers, and 404 for unknown routes", async () => {
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const port = server.address().port;
   try {
-    const ok = await get("http://127.0.0.1:3913/");
+    const ok = await get(`http://127.0.0.1:${port}/`);
     assert.equal(ok.status, 200);
     assert.equal(ok.headers["content-type"], "text/plain; charset=utf-8");
+    assert.equal(ok.headers["x-powered-by"], "Node.js HTTP Module");
+    assert.equal(Number(ok.headers["content-length"]), Buffer.byteLength(ok.body));
     assert.equal(ok.body.trim(), "Hello World");
 
-    const notFound = await get("http://127.0.0.1:3913/unknown");
+    const health = await get(`http://127.0.0.1:${port}/health`);
+    assert.equal(health.status, 200);
+    assert.equal(health.headers["content-type"], "application/json; charset=utf-8");
+    assert.equal(JSON.parse(health.body).status, "ok");
+
+    const notFound = await get(`http://127.0.0.1:${port}/unknown`);
     assert.equal(notFound.status, 404);
   } finally {
-    proc.kill();
+    await new Promise((r) => server.close(r));
   }
 });

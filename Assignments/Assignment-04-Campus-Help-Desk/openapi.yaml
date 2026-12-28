@@ -1,0 +1,64 @@
+openapi: 3.0.3
+info:
+  title: Assignment 4 — Campus Help Desk API
+  version: 1.0.0
+  description: Express.js support ticket API backed by persistent async JSON storage (requests.json).
+servers:
+  - url: http://localhost:5104
+paths:
+  /health:
+    get:
+      summary: Service health check
+      responses:
+        "200": { description: Service running }
+  /api/requests:
+    get:
+      summary: List help desk requests
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [Open, In Progress, Resolved, Closed] }
+        - name: rollNumber
+          in: query
+          schema: { type: string }
+      responses:
+        "200": { description: Matching requests }
+    post:
+      summary: Submit a new help desk request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [studentName, rollNumber, category, description]
+              properties:
+                studentName: { type: string, example: Riya Sharma }
+                rollNumber: { type: string, example: CSE2024010 }
+                category: { type: string, example: Library }
+                description: { type: string, example: Need access to lab printer. }
+      responses:
+        "201": { description: Ticket created }
+        "400": { description: Validation error }
+  /api/requests/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: integer }
+    get:
+      summary: Get request by ID
+      responses:
+        "200": { description: Ticket found }
+        "404": { description: Not found }
+    put:
+      summary: Update request details or status
+      responses:
+        "200": { description: Ticket updated }
+        "400": { description: Invalid input }
+        "404": { description: Not found }
+    delete:
+      summary: Delete request by ID
+      responses:
+        "200": { description: Ticket deleted }
+        "404": { description: Not found }

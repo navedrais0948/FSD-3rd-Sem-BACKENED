@@ -52,6 +52,9 @@ Connection strings containing usernames/passwords should always be stored in env
 
 ### Verification Commands
 ```bash
+# Dependency-free TCP port check
+node Experiment-07-MongoDB-Setup/verify-connection.js
+
 # Local
 mongosh "mongodb://127.0.0.1:27017/studentDB" --eval "db.getCollectionNames()"
 
@@ -59,8 +62,17 @@ mongosh "mongodb://127.0.0.1:27017/studentDB" --eval "db.getCollectionNames()"
 mongosh "mongodb+srv://<cluster-url>/studentDB" --username "<username>"
 ```
 
+### Windows Service Management (PowerShell)
+```powershell
+Get-Service MongoDB          # Check status
+Start-Service MongoDB        # Start service (requires Administrator)
+Stop-Service MongoDB         # Stop service (requires Administrator)
+Restart-Service MongoDB      # Restart service (requires Administrator)
+```
+
 ## Code
 - [setup.mongosh.js](./setup.mongosh.js) — Runnable `mongosh` script that creates `studentDB.students` if missing and prints database, collections, and document count.
+- [verify-connection.js](./verify-connection.js) — Zero-dependency Node.js script checking TCP reachability on `127.0.0.1:27017`.
 
 ## Output (Verified on MongoDB Server 8.0.23 & `mongosh` 2.14.4)
 ```text

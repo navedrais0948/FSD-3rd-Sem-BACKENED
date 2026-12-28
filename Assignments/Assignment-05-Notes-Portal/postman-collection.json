@@ -1,0 +1,16 @@
+{
+  "info": {
+    "name": "Assignment 5 - Notes Portal API",
+    "description": "Postman / Thunder Client collection for Notes Portal (port 5105).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:5105" }],
+  "item": [
+    { "name": "GET - Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "GET - List Notes", "request": { "method": "GET", "url": "{{baseUrl}}/api/notes" } },
+    { "name": "GET - Preview FSD Note", "request": { "method": "GET", "url": "{{baseUrl}}/api/notes/fsd-overview.txt" } },
+    { "name": "GET - Download React Note", "request": { "method": "GET", "url": "{{baseUrl}}/download/react-basics.txt" } },
+    { "name": "GET - Missing Note (404)", "request": { "method": "GET", "url": "{{baseUrl}}/download/missing.txt" } },
+    { "name": "GET - Path Traversal Blocked (400)", "request": { "method": "GET", "url": "{{baseUrl}}/download/..%2Fpackage.json" } }
+  ]
+}

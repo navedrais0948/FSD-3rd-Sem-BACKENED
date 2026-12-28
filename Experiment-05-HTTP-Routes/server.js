@@ -94,9 +94,16 @@ const server = http.createServer(async (req, res) => {
   // Collection route: /students
   if (pathname === "/students") {
     if (method === "GET") {
+      const courseFilter = parsedUrl.searchParams.get("course");
+      const filtered = courseFilter
+        ? students.filter(
+            (s) => s.course.toLowerCase() === courseFilter.trim().toLowerCase()
+          )
+        : students;
+
       return sendJSON(res, 200, {
-        count: students.length,
-        data: students,
+        count: filtered.length,
+        data: filtered,
       });
     }
 
@@ -105,9 +112,14 @@ const server = http.createServer(async (req, res) => {
         const body = await parseRequestBody(req);
         const { name, age, course } = body;
 
-        if (!name || typeof age !== "number" || !course) {
+        if (!name || !String(name).trim() || typeof age !== "number" || !course || !String(course).trim()) {
           return sendJSON(res, 400, {
             error: "Please provide valid 'name' (string), 'age' (number), and 'course' (string).",
+          });
+        }
+        if (age < 1 || age > 120) {
+          return sendJSON(res, 400, {
+            error: "'age' must be between 1 and 120.",
           });
         }
 

@@ -10,13 +10,17 @@ const {
   updateStudent,
   deleteStudent,
 } = require("../controllers/studentController");
+const {
+  validateCreateStudent,
+  validateUpdateStudent,
+} = require("../middleware/validateStudent");
 
 const router = express.Router();
 
-router.post("/", createStudent);
+router.post("/", validateCreateStudent, createStudent);
 router.get("/", getAllStudents);
 router.get("/:id", getStudentById);
-router.put("/:id", updateStudent);
+router.put("/:id", validateUpdateStudent, updateStudent);
 router.delete("/:id", deleteStudent);
 
 module.exports = router;

@@ -1,0 +1,14 @@
+{
+  "name": "assignment-02-product-rest-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Assignment 2: Product REST API (Express backend + React/Vite frontend)",
+  "scripts": {
+    "start": "npm --prefix backend start",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "test": "npm --prefix backend test"
+  },
+  "license": "MIT"
+}

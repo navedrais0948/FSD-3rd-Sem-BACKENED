@@ -1,0 +1,18 @@
+[
+  {
+    "rollNumber": "CSE2024001",
+    "name": "Aarav Sharma",
+    "course": "B.Tech CSE",
+    "semester": 3,
+    "email": "aarav.sharma@example.edu",
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "rollNumber": "CSE2024002",
+    "name": "Priya Verma",
+    "course": "B.Tech IT",
+    "semester": 3,
+    "email": "priya.verma@example.edu",
+    "createdAt": "2026-12-02T11:30:00.000Z"
+  }
+]

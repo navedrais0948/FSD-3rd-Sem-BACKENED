@@ -1,0 +1,12 @@
+{
+  "name": "assignment-01-student-records",
+  "version": "1.0.0",
+  "description": "Assignment 1: Student Records Management System using Node.js core modules",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

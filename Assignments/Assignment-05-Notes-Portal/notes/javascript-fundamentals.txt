@@ -1,0 +1,18 @@
+JavaScript Fundamentals — Revision Notes
+========================================
+
+1. Variables:
+   - Use `const` by default, `let` when reassignment is needed. Avoid `var`.
+
+2. Asynchronous Programming:
+   - Callbacks, Promises (`.then()` / `.catch()`), and `async` / `await`.
+   - Event loop order: Sync code -> process.nextTick -> Promise microtasks -> Timers/IO/Check.
+
+3. Useful Array Methods:
+   - `.map()`    transforms each element and returns a new array.
+   - `.filter()` keeps elements matching a condition.
+   - `.find()`   returns the first matching element.
+   - `.reduce()` accumulates an array into a single value.
+
+4. Modules:
+   - CommonJS (`require` / `module.exports`) and ES Modules (`import` / `export`).

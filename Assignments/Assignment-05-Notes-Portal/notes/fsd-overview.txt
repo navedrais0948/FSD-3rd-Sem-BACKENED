@@ -1,0 +1,11 @@
+Full Stack Development (MERN Stack) — Quick Overview
+======================================================
+
+The MERN stack combines four JavaScript technologies to build end-to-end web apps:
+- M: MongoDB     — NoSQL document database storing JSON-like BSON records.
+- E: Express.js  — Lightweight Node.js web framework for APIs and middleware.
+- R: React       — Component-based UI library for building interactive frontends.
+- N: Node.js     — JavaScript runtime powered by V8 and an event-driven architecture.
+
+Typical Request Flow:
+Browser / React UI -> HTTP Request -> Express Route -> Controller -> Database -> JSON Response

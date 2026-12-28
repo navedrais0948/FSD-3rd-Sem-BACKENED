@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+header { background: #1e3a8a; color: #fff; text-align: center; padding: 1.5rem 1rem; }
+header h1 { margin: 0; font-size: 1.6rem; }
+header p { margin: 0.35rem 0 0; opacity: 0.9; }
+main { max-width: 900px; margin: 1.75rem auto; padding: 0 1rem 2rem; }
+.card { background: #fff; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+h2 { margin-top: 0; color: #1e40af; }
+.notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.note-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; background: #f8fafc; }
+.note-card h3 { margin: 0; font-size: 1.05rem; }
+.meta { color: #475569; font-size: 0.85rem; margin: 0; }
+.btn-download { margin-top: auto; display: inline-block; text-align: center; background: #1d4ed8; color: #fff; text-decoration: none; font-weight: bold; padding: 0.55rem 0.9rem; border-radius: 5px; }
+.btn-download:hover { background: #1e40af; }
+.banner { padding: 0.75rem 1rem; border-radius: 6px; font-weight: bold; margin-bottom: 1rem; }
+.banner.error { background: #fee2e2; color: #991b1b; }

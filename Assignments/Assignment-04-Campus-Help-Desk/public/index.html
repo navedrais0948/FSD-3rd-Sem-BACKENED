@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Help Desk</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Campus Help Desk</h1>
+    <p>Assignment 4 &mdash; Express &amp; Persistent JSON File Storage</p>
+  </header>
+  <main>
+    <div id="banner" class="banner" hidden></div>
+
+    <section class="card">
+      <h2>Submit Support Request</h2>
+      <form id="requestForm" class="grid">
+        <div>
+          <label for="studentName">Student Name *</label>
+          <input id="studentName" required placeholder="Riya Sharma" />
+        </div>
+        <div>
+          <label for="rollNumber">Roll Number *</label>
+          <input id="rollNumber" required placeholder="CSE2024010" />
+        </div>
+        <div>
+          <label for="category">Category *</label>
+          <select id="category">
+            <option>Wi-Fi &amp; Network</option>
+            <option>Lab Equipment</option>
+            <option>Academics</option>
+            <option>Hostel</option>
+            <option>Library</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="description">Description *</label>
+          <textarea id="description" rows="2" required placeholder="Describe the issue clearly..."></textarea>
+        </div>
+        <div class="full">
+          <button type="submit" class="btn-primary">Submit Request</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="header-row">
+        <h2 id="listTitle">Support Requests</h2>
+        <select id="statusFilter">
+          <option value="">All Statuses</option>
+          <option>Open</option>
+          <option>In Progress</option>
+          <option>Resolved</option>
+          <option>Closed</option>
+        </select>
+      </div>
+      <div id="requestList" class="request-list"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

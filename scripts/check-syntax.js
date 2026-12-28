@@ -9,7 +9,7 @@ const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 
 const rootDir = path.join(__dirname, "..");
-const ignoredDirs = new Set(["node_modules", ".git", "sandbox"]);
+const ignoredDirs = new Set(["node_modules", ".git", "sandbox", "dist", "build"]);
 
 function walk(dir) {
   const files = [];

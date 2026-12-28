@@ -215,12 +215,26 @@ See [Experiment-10-GitHub-Submission/README.md](Experiment-10-GitHub-Submission/
 
 ---
 
+## Assignments (`Assignments/`)
+
+In addition to the 10 practical experiments above, this repository includes **5 independently runnable FSD assignments**. See [Assignments/README.md](Assignments/README.md) for full navigation and setup details.
+
+| Assignment | Stack | Default Port | Documentation |
+| :--- | :--- | :--- | :--- |
+| **1. Student Records Management System** | Node.js core (`http`, `fs`, `querystring`) | `5101` | [README](Assignments/Assignment-01-Student-Records/README.md) |
+| **2. Product REST API + React UI** | Express REST API + React (Vite) | API `5102`, UI `5173` | [README](Assignments/Assignment-02-Product-REST-API/README.md) |
+| **3. Portfolio Website** | Express + Responsive HTML/CSS | `5103` | [README](Assignments/Assignment-03-Portfolio-Website/README.md) |
+| **4. Campus Help Desk** | Express + async JSON (`requests.json`) | `5104` | [README](Assignments/Assignment-04-Campus-Help-Desk/README.md) |
+| **5. Notes Portal** | Express + safe `.txt` downloads | `5105` | [README](Assignments/Assignment-05-Notes-Portal/README.md) |
+
+---
+
 ## Root Verification Commands & Documentation
 
 ```bash
-npm run check       # Validate syntax of all .js and .json files
-npm run test:core   # Run Experiments 1-6 tests (no MongoDB required)
-npm test            # Run all tested experiments (1-6, 8, and 9)
+npm run check       # Validate syntax of all .js and .json files (excl. node_modules, dist)
+npm run test:core   # Run Experiments 1-6 & Assignments 1-5 (no MongoDB required)
+npm test            # Run all 13 test suites (Experiments 1-6, 8, 9 & Assignments 1-5)
 ```
 
 - **CI Workflow:** [.github/workflows/ci.yml](.github/workflows/ci.yml)

@@ -1,0 +1,15 @@
+{
+  "name": "assignment-05-notes-portal",
+  "version": "1.0.0",
+  "description": "Assignment 5: Notes Portal with safe file downloads using Express.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naved Rais — Student Developer Portfolio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand">Naved<span>.dev</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">B.Tech CSE Student &bull; Full Stack Developer (MERN)</p>
+        <h1>Hi, I'm <span class="accent">Naved Rais</span></h1>
+        <p class="lead">
+          I build clean, reliable web applications using Node.js, Express.js, React, GraphQL, and MongoDB.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About Me</h2>
+        <div class="card about-grid">
+          <p>
+            I am a Computer Science &amp; Engineering undergraduate focused on backend APIs,
+            databases, and modern full-stack web engineering. I enjoy solving practical problems,
+            writing maintainable code, and testing every endpoint thoroughly.
+          </p>
+          <ul class="facts">
+            <li><strong>Degree:</strong> B.Tech CSE (Semester 3)</li>
+            <li><strong>Focus:</strong> MERN Stack &amp; REST / GraphQL APIs</li>
+            <li><strong>Tools:</strong> Git, GitHub, Postman, VS Code, MongoDB</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <h2>Technical Skills</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Frontend</h3>
+            <p>HTML5, CSS3, Responsive Design, JavaScript (ES6+), React, Vite</p>
+          </article>
+          <article class="card">
+            <h3>Backend</h3>
+            <p>Node.js, Express.js, REST APIs, GraphQL (<code>graphql-http</code>), HTTP &amp; File System</p>
+          </article>
+          <article class="card">
+            <h3>Database &amp; Tooling</h3>
+            <p>MongoDB, Mongoose, <code>mongosh</code>, Git, GitHub Actions, Automated Testing (<code>node:test</code>)</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <h2>Featured Projects</h2>
+        <div class="grid-3">
+          <article class="card project-card">
+            <h3>Student REST API</h3>
+            <p>Express + MongoDB (Mongoose) CRUD API with validation, filtering, OpenAPI 3.0 spec, and tests.</p>
+            <span class="tag">Express &bull; MongoDB</span>
+          </article>
+          <article class="card project-card">
+            <h3>GraphQL Student Service</h3>
+            <p>Schema-first GraphQL API using <code>graphql-http</code> with queries, mutations, variables, and offline tester.</p>
+            <span class="tag">Node.js &bull; GraphQL</span>
+          </article>
+          <article class="card project-card">
+            <h3>Product Catalog App</h3>
+            <p>Full-stack product management application combining an Express REST API with a React + Vite UI.</p>
+            <span class="tag">React &bull; Vite &bull; Express</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <h2>Contact</h2>
+        <div class="card contact-box">
+          <p>Interested in collaborating on academic projects, open-source tools, or internships?</p>
+          <div class="contact-links">
+            <a href="mailto:naved.student@example.edu" class="btn btn-primary">naved.student@example.edu</a>
+            <a href="https://github.com/navedrais0948" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Naved Rais &mdash; Assignment 3: Student Portfolio Website</p>
+  </footer>
+</body>
+</html>

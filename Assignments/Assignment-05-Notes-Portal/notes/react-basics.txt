@@ -1,0 +1,18 @@
+React Basics — Study Notes
+==========================
+
+1. Components:
+   - Reusable JavaScript functions that return JSX describing what appears on screen.
+
+2. Props vs State:
+   - Props: Read-only inputs passed from parent to child component.
+   - State: Mutable data managed inside a component with `useState()`.
+
+3. Side Effects:
+   - Use `useEffect()` for API calls (`fetch`), subscriptions, and timers.
+
+4. Lists & Keys:
+   - Always pass a stable unique `key` prop when rendering lists with `.map()`.
+
+5. Vite:
+   - Fast dev server and build tool with hot module replacement (HMR) and `/api` proxying.

@@ -11,8 +11,10 @@ const PORT = Number(process.env.PORT || 5102);
 // Parse JSON request bodies
 app.use(express.json());
 
-// Basic CORS headers so local React/Vite dev server can call the API directly if needed
+// Basic security & CORS headers
 app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "no-referrer");
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");

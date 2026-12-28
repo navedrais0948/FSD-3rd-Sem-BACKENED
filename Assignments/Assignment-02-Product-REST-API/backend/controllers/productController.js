@@ -10,8 +10,17 @@ function parseId(rawId) {
 }
 
 function getAllProducts(req, res) {
-  const { category, search } = req.query;
+  const { category, search, sortBy } = req.query;
   const items = Product.findAll({ category, search });
+
+  if (sortBy === "price") {
+    items.sort((a, b) => a.price - b.price);
+  } else if (sortBy === "price_desc") {
+    items.sort((a, b) => b.price - a.price);
+  } else if (sortBy === "name") {
+    items.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
   return res.status(200).json({ success: true, count: items.length, data: items });
 }
 
